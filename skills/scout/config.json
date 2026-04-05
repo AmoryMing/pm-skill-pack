@@ -1,0 +1,109 @@
+{
+  "output": "obsidian",
+  "vault_path": "/path/to/your/vault",
+  "output_dir": "vault/05_Inbox",
+  "topics": [
+    "openclaw",
+    "opc"
+  ],
+  "proxy": "http://127.0.0.1:7890",
+  "brave_api_key": "<YOUR_BRAVE_API_KEY>",
+  "sources": {
+    "general": {
+      "qbitai": {
+        "url": "https://www.qbitai.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "jiqizhixin": {
+        "url": "https://www.jiqizhixin.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "36kr": {
+        "url": "https://36kr.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "hn": {
+        "url": "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30",
+        "proxy": false,
+        "enabled": true
+      },
+      "reddit_localllama": {
+        "url": "https://www.reddit.com/r/LocalLLaMA/hot.json?limit=20",
+        "proxy": true,
+        "enabled": true
+      },
+      "huggingface_papers": {
+        "url": "https://huggingface.co/papers",
+        "proxy": true,
+        "enabled": true
+      },
+      "anthropic_blog": {
+        "url": "https://www.anthropic.com/news",
+        "proxy": true,
+        "enabled": true
+      },
+      "openai_blog": {
+        "url": "https://openai.com/blog",
+        "proxy": true,
+        "enabled": true
+      },
+      "smolai_news": {
+        "url": "https://news.smol.ai/",
+        "proxy": true,
+        "enabled": true
+      },
+      "lm_arena": {
+        "url": "https://lmarena.ai/",
+        "proxy": true,
+        "enabled": true
+      }
+    },
+    "openclaw": {
+      "github_releases": {
+        "url": "https://github.com/anthropics/anthropic-cookbook",
+        "proxy": true,
+        "enabled": true
+      },
+      "clawhub": {
+        "url": "https://clawhub.com/",
+        "proxy": true,
+        "enabled": true
+      },
+      "jiemian": {
+        "url": "https://www.jiemian.com/",
+        "proxy": false,
+        "enabled": true
+      }
+    },
+    "opc": {
+      "jike": {
+        "url": "https://web.okjike.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "v2ex_create": {
+        "url": "https://www.v2ex.com/go/create",
+        "proxy": false,
+        "enabled": true
+      },
+      "eleduck": {
+        "url": "https://eleduck.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "sspai": {
+        "url": "https://sspai.com/",
+        "proxy": false,
+        "enabled": true
+      },
+      "xinhua_opc": {
+        "url": "https://www.xinhuanet.com/",
+        "proxy": false,
+        "enabled": true
+      }
+    }
+  }
+}

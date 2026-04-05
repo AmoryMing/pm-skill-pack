@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Issue #{{id}} - {{subject}}</title>
+<style>
+  :root {
+    --bg: #F9F8F5; --card: #fff; --border: #E3E2DE;
+    --text: #37352F; --dim: #787774; --accent: #6366f1;
+    --green: #10b981; --amber: #f59e0b; --red: #ef4444; --blue: #4A9EDB;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { font-family: -apple-system,'SF Pro','Segoe UI',sans-serif; background:var(--bg); color:var(--text); padding:20px; }
+
+  .card { max-width:700px; margin:0 auto; background:var(--card); border:1px solid var(--border); border-radius:12px; overflow:hidden; box-shadow:0 1px 3px rgba(0,0,0,0.04); }
+
+  .card-header { padding:16px 20px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:12px; }
+  .issue-id { font-size:14px; color:var(--accent); font-weight:600; }
+  .issue-subject { font-size:16px; font-weight:600; flex:1; }
+  .status-badge { font-size:11px; padding:3px 10px; border-radius:12px; font-weight:600; }
+  .status-new { background:#EBF5FF; color:#4A9EDB; }
+  .status-progress { background:#FFF4EB; color:#D4874E; }
+  .status-resolved { background:#EEFBF3; color:#5CB68A; }
+  .status-closed { background:#F3F0FF; color:#9B87C4; }
+
+  .card-meta { padding:16px 20px; display:grid; grid-template-columns:1fr 1fr; gap:8px 24px; border-bottom:1px solid var(--border); }
+  .meta-item { display:flex; gap:8px; font-size:13px; }
+  .meta-label { color:var(--dim); min-width:56px; }
+  .meta-value { font-weight:500; }
+
+  .card-body { padding:16px 20px; }
+  .card-body h3 { font-size:13px; color:var(--dim); margin-bottom:8px; text-transform:uppercase; letter-spacing:0.5px; }
+  .description { font-size:14px; line-height:1.7; white-space:pre-wrap; background:#FAFAFA; padding:12px 16px; border-radius:8px; border:1px solid var(--border); }
+
+  .card-section { padding:12px 20px; border-top:1px solid var(--border); }
+  .card-section h3 { font-size:13px; color:var(--dim); margin-bottom:8px; }
+
+  .acceptance-list { list-style:none; }
+  .acceptance-list li { font-size:13px; padding:4px 0; display:flex; align-items:flex-start; gap:6px; }
+  .acceptance-list li::before { content:""; display:inline-block; width:16px; height:16px; border:2px solid var(--border); border-radius:4px; flex-shrink:0; margin-top:2px; }
+
+  .attachments { display:flex; gap:8px; flex-wrap:wrap; }
+  .attachment { font-size:12px; padding:4px 10px; background:#F3F0FF; border-radius:6px; color:var(--accent); }
+
+  .card-footer { padding:12px 20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; }
+  .footer-link { font-size:12px; color:var(--accent); text-decoration:none; }
+  .footer-link:hover { text-decoration:underline; }
+  .footer-meta { font-size:11px; color:var(--dim); }
+
+  .priority-high { color:var(--red); font-weight:600; }
+  .priority-normal { color:var(--dim); }
+  .priority-low { color:var(--dim); font-style:italic; }
+
+  .warning-bar { background:#FFF0EE; border-left:3px solid var(--red); padding:10px 16px; margin:0 20px 12px; border-radius:0 6px 6px 0; font-size:12px; color:#C15F3C; }
+
+  /* 多 Issue 批量展示 */
+  .batch-header { max-width:700px; margin:0 auto 16px; }
+  .batch-header h1 { font-size:18px; font-weight:600; }
+  .batch-header p { font-size:13px; color:var(--dim); margin-top:4px; }
+  .card + .card { margin-top:16px; }
+</style>
+</head>
+<body>
+
+<!--
+  使用说明：
+  这是 redmine-publish skill 的 Issue 回显模板。
+
+  用法：创建 Issue 后，用 Python 或 Bash 替换 {{变量}} 生成实际 HTML。
+
+  变量列表：
+    {{id}}              - Issue 编号
+    {{subject}}         - 标题
+    {{project_name}}    - 项目名
+    {{tracker_name}}    - 类型（功能/缺陷/子任务）
+    {{status_name}}     - 状态（新建/进行中/已解决/已关闭）
+    {{status_class}}    - 状态 CSS 类（status-new/status-progress/status-resolved/status-closed）
+    {{priority_name}}   - 优先级（低/普通/高/紧急）
+    {{priority_class}}  - 优先级 CSS 类（priority-low/priority-normal/priority-high）
+    {{assigned_to}}     - 指派给
+    {{author}}          - 创建人
+    {{start_date}}      - 开始日期
+    {{due_date}}        - 截止日期
+    {{estimated_hours}} - 预估工时
+    {{description}}     - 描述内容（Textile 转纯文本）
+    {{acceptance_items}} - 验收标准 <li> 列表
+    {{attachments}}     - 附件 <span class="attachment"> 列表
+    {{url}}             - Redmine 链接
+    {{created_on}}      - 创建时间
+-->
+
+<!-- 批量发布时的头部 -->
+<div class="batch-header">
+  <h1>已发布到 {{project_name}}</h1>
+  <p>共 {{issue_count}} 个 Issue | {{created_on}}</p>
+</div>
+
+<!-- 单个 Issue 卡片（多个 Issue 重复此块） -->
+<div class="card">
+  <div class="card-header">
+    <span class="issue-id">#{{id}}</span>
+    <span class="issue-subject">{{subject}}</span>
+    <span class="status-badge {{status_class}}">{{status_name}}</span>
+  </div>
+
+  <div class="card-meta">
+    <div class="meta-item"><span class="meta-label">项目</span><span class="meta-value">{{project_name}}</span></div>
+    <div class="meta-item"><span class="meta-label">类型</span><span class="meta-value">{{tracker_name}}</span></div>
+    <div class="meta-item"><span class="meta-label">指派</span><span class="meta-value">{{assigned_to}}</span></div>
+    <div class="meta-item"><span class="meta-label">优先级</span><span class="meta-value {{priority_class}}">{{priority_name}}</span></div>
+    <div class="meta-item"><span class="meta-label">开始</span><span class="meta-value">{{start_date}}</span></div>
+    <div class="meta-item"><span class="meta-label">截止</span><span class="meta-value">{{due_date}}</span></div>
+    <div class="meta-item"><span class="meta-label">预估</span><span class="meta-value">{{estimated_hours}}h</span></div>
+    <div class="meta-item"><span class="meta-label">创建人</span><span class="meta-value">{{author}}</span></div>
+  </div>
+
+  <div class="card-body">
+    <h3>描述</h3>
+    <div class="description">{{description}}</div>
+  </div>
+
+  <div class="card-section">
+    <h3>验收标准</h3>
+    <ul class="acceptance-list">
+      {{acceptance_items}}
+    </ul>
+  </div>
+
+  <div class="card-section">
+    <h3>附件</h3>
+    <div class="attachments">
+      {{attachments}}
+    </div>
+  </div>
+
+  <div class="card-footer">
+    <a class="footer-link" href="{{url}}" target="_blank">在 Redmine 中查看 →</a>
+    <span class="footer-meta">{{created_on}}</span>
+  </div>
+</div>
+
+</body>
+</html>

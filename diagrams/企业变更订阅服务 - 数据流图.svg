@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 750" width="1600" height="750">
+  <defs>
+    <marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#F57C00"/>
+    </marker>
+    <marker id="arrowhead-blue" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#1976D2"/>
+    </marker>
+    <marker id="arrowhead-purple" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#7B1FA2"/>
+    </marker>
+  </defs>
+  
+  <!-- 背景 -->
+  <rect width="1600" height="750" fill="#F9F8F5"/>
+  
+  <!-- 标题 -->
+  <text x="800" y="40" text-anchor="middle" font-size="20" font-weight="bold" font-family="sans-serif">企业变更订阅服务 - 数据流图</text>
+  
+  <!-- ========== 第一层：数据源 ========== -->
+  <g id="layer1">
+    <text x="150" y="90" font-size="14" font-weight="bold" fill="#666">数据源（外部系统）</text>
+    
+    <!-- 国家企业信用信息公示系统 -->
+    <rect x="80" y="120" width="140" height="60" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="150" y="140" text-anchor="middle" font-size="12" font-family="sans-serif">国家企业信用信息公示系统</text>
+    <text x="150" y="158" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">工商变更、经营异常</text>
+    
+    <!-- 中国裁判文书网 -->
+    <rect x="80" y="200" width="140" height="60" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="150" y="220" text-anchor="middle" font-size="12" font-family="sans-serif">中国裁判文书网</text>
+    <text x="150" y="238" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">司法诉讼</text>
+    
+    <!-- 知识产权局 -->
+    <rect x="80" y="280" width="140" height="60" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="150" y="300" text-anchor="middle" font-size="12" font-family="sans-serif">知识产权局</text>
+    <text x="150" y="318" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">专利、商标</text>
+    
+    <!-- 中国政府采购网 -->
+    <rect x="80" y="360" width="140" height="60" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="150" y="380" text-anchor="middle" font-size="12" font-family="sans-serif">中国政府采购网</text>
+    <text x="150" y="398" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">招投标信息</text>
+  </g>
+  
+  <!-- ========== 第二层：信号采集 ========== -->
+  <g id="layer2">
+    <text x="390" y="90" font-size="14" font-weight="bold" fill="#666">信号采集</text>
+    
+    <rect x="320" y="220" width="140" height="60" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+    <text x="390" y="240" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif">数据采集器</text>
+    <text x="390" y="258" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">每 30 分钟轮询</text>
+  </g>
+  
+  <!-- ========== 第三层：数据处理 ========== -->
+  <g id="layer3">
+    <text x="630" y="90" font-size="14" font-weight="bold" fill="#666">数据处理</text>
+    
+    <!-- 原始事件存储 -->
+    <ellipse cx="630" cy="140" rx="50" ry="40" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+    <rect x="580" y="120" width="100" height="80" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+    <text x="630" y="150" text-anchor="middle" font-size="11" font-family="sans-serif">原始事件存储</text>
+    <text x="630" y="165" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">PostgreSQL</text>
+    
+    <!-- 去重引擎 -->
+    <rect x="560" y="220" width="140" height="60" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+    <text x="630" y="240" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif">去重引擎</text>
+    <text x="630" y="258" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">以公示系统为准</text>
+    
+    <!-- 标准事件存储 -->
+    <rect x="580" y="320" width="100" height="80" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+    <text x="630" y="350" text-anchor="middle" font-size="11" font-family="sans-serif">标准事件存储</text>
+    <text x="630" y="368" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">Elasticsearch</text>
+  </g>
+  
+  <!-- ========== 第四层：订阅匹配 ========== -->
+  <g id="layer4">
+    <text x="870" y="90" font-size="14" font-weight="bold" fill="#666">订阅匹配</text>
+    
+    <!-- 订阅配置库 -->
+    <rect x="800" y="120" width="120" height="80" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+    <text x="860" y="150" text-anchor="middle" font-size="11" font-family="sans-serif">订阅配置库</text>
+    <text x="860" y="168" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">用户 + 企业 + 监控类型</text>
+    
+    <!-- 匹配引擎 -->
+    <rect x="800" y="220" width="140" height="60" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+    <text x="870" y="240" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif">匹配引擎</text>
+    <text x="870" y="258" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">事件 × 订阅规则</text>
+    
+    <!-- 待推送队列 -->
+    <rect x="820" y="320" width="100" height="80" fill="#E8F5E9" stroke="#388E3C" stroke-width="2"/>
+    <text x="870" y="350" text-anchor="middle" font-size="11" font-family="sans-serif">待推送队列</text>
+    <text x="870" y="368" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">Redis</text>
+  </g>
+  
+  <!-- ========== 第五层：推送通知 ========== -->
+  <g id="layer5">
+    <text x="1110" y="90" font-size="14" font-weight="bold" fill="#666">推送通知</text>
+    
+    <!-- 推送调度器 -->
+    <rect x="1040" y="220" width="140" height="60" fill="#FFF3E0" stroke="#F57C00" stroke-width="2"/>
+    <text x="1110" y="240" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif">推送调度器</text>
+    <text x="1110" y="258" text-anchor="middle" font-size="11" fill="#666" font-family="sans-serif">按频率聚合</text>
+    
+    <!-- 多渠道 -->
+    <rect x="1280" y="120" width="100" height="50" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="1330" y="150" text-anchor="middle" font-size="12" font-family="sans-serif">Feishu</text>
+    
+    <rect x="1280" y="180" width="100" height="50" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="1330" y="210" text-anchor="middle" font-size="12" font-family="sans-serif">微信</text>
+    
+    <rect x="1280" y="240" width="100" height="50" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="1330" y="270" text-anchor="middle" font-size="12" font-family="sans-serif">邮件</text>
+    
+    <rect x="1280" y="300" width="100" height="50" fill="#E3F2FD" stroke="#1976D2" stroke-width="2"/>
+    <text x="1330" y="330" text-anchor="middle" font-size="12" font-family="sans-serif">短信</text>
+  </g>
+  
+  <!-- ========== 第六层：用户 ========== -->
+  <g id="layer6">
+    <text x="1550" y="90" font-size="14" font-weight="bold" fill="#666">用户</text>
+    
+    <ellipse cx="1530" cy="250" rx="50" ry="50" fill="#F3E5F5" stroke="#7B1FA2" stroke-width="2"/>
+    <text x="1530" y="245" text-anchor="middle" font-size="12" font-weight="bold" font-family="sans-serif">客户</text>
+    <text x="1530" y="265" text-anchor="middle" font-size="10" fill="#666" font-family="sans-serif">接收变更通知</text>
+  </g>
+  
+  <!-- ========== 连线 ========== -->
+  <g id="edges" stroke-width="2" fill="none">
+    <!-- 数据源 → 采集器 -->
+    <path d="M220 150 L320 240" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    <path d="M220 230 L320 245" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    <path d="M220 310 L320 255" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    <path d="M220 390 L320 265" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 采集器 → 原始事件 -->
+    <path d="M460 250 L580 150" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 原始事件 → 去重 -->
+    <path d="M630 200 L630 220" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 去重 → 标准事件 -->
+    <path d="M630 280 L630 320" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 标准事件 → 匹配引擎 -->
+    <path d="M680 355 L800 255" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 订阅配置 → 匹配引擎 -->
+    <path d="M860 200 L860 220" stroke="#7B1FA2" marker-end="url(#arrowhead-purple)"/>
+    
+    <!-- 匹配引擎 → 待推送队列 -->
+    <path d="M870 280 L870 320" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 待推送队列 → 调度器 -->
+    <path d="M920 355 L1040 255" stroke="#F57C00" marker-end="url(#arrowhead)"/>
+    
+    <!-- 调度器 → 多渠道 -->
+    <path d="M1180 240 L1280 145" stroke="#1976D2" marker-end="url(#arrowhead-blue)"/>
+    <path d="M1180 250 L1280 205" stroke="#1976D2" marker-end="url(#arrowhead-blue)"/>
+    <path d="M1180 260 L1280 265" stroke="#1976D2" marker-end="url(#arrowhead-blue)"/>
+    <path d="M1180 270 L1280 325" stroke="#1976D2" marker-end="url(#arrowhead-blue)"/>
+    
+    <!-- 多渠道 → 用户 -->
+    <path d="M1380 145 L1480 230" stroke="#7B1FA2" marker-end="url(#arrowhead-purple)"/>
+    <path d="M1380 205 L1470 240" stroke="#7B1FA2" marker-end="url(#arrowhead-purple)"/>
+    <path d="M1380 265 L1470 255" stroke="#7B1FA2" marker-end="url(#arrowhead-purple)"/>
+    <path d="M1380 325 L1480 265" stroke="#7B1FA2" marker-end="url(#arrowhead-purple)"/>
+  </g>
+  
+  <!-- ========== 图例 ========== -->
+  <g id="legend">
+    <rect x="80" y="480" width="200" height="140" fill="#F9F8F5" stroke="#999" stroke-width="1"/>
+    <text x="100" y="505" font-size="14" font-weight="bold" font-family="sans-serif">图例</text>
+    
+    <rect x="100" y="520" width="80" height="20" fill="#E3F2FD" stroke="#1976D2"/>
+    <text x="190" y="535" font-size="11" font-family="sans-serif">外部数据源</text>
+    
+    <rect x="100" y="550" width="80" height="20" fill="#FFF3E0" stroke="#F57C00"/>
+    <text x="190" y="565" font-size="11" font-family="sans-serif">处理模块</text>
+    
+    <rect x="100" y="580" width="80" height="20" fill="#E8F5E9" stroke="#388E3C"/>
+    <text x="190" y="595" font-size="11" font-family="sans-serif">数据存储</text>
+    
+    <ellipse cx="140" cy="620" rx="40" ry="10" fill="#F3E5F5" stroke="#7B1FA2"/>
+    <text x="190" y="625" font-size="11" font-family="sans-serif">用户/角色</text>
+  </g>
+  
+  <!-- ========== 关键指标 ========== -->
+  <g id="metrics">
+    <rect x="350" y="480" width="500" height="100" fill="#FFF" stroke="#ddd" stroke-width="1"/>
+    <text x="370" y="505" font-size="14" font-weight="bold" font-family="sans-serif">关键指标</text>
+    
+    <text x="370" y="530" font-size="11" font-family="sans-serif">• 采集频率：每 30 分钟轮询</text>
+    <text x="370" y="548" font-size="11" font-family="sans-serif">• 漏报率：&lt; 1%</text>
+    <text x="370" y="566" font-size="11" font-family="sans-serif">• 去重准确率：≥ 99%</text>
+    
+    <text x="600" y="530" font-size="11" font-family="sans-serif">• 推送到达率：≥ 95%</text>
+    <text x="600" y="548" font-size="11" font-family="sans-serif">• 推送延迟：&lt; 5 分钟（实时模式）</text>
+    <text x="600" y="566" font-size="11" font-family="sans-serif">• 页面加载：&lt; 2 秒</text>
+  </g>
+</svg>

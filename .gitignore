@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.log
+*.bak
+.DS_Store
+.openclaw/
+.omc/
+node_modules/
+*.env
